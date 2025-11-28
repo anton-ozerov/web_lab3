@@ -1,0 +1,181 @@
+body {
+  margin: 0;
+  background: rgb(250, 248, 239);
+  color: rgb(51, 51, 51);
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+.container {
+  max-width: 900px;
+  width: 100%;
+}
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+h1 {
+  margin: 0 0 10px 0;
+}
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.panel {
+  background: rgb(187, 173, 160);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: rgb(255, 255, 255);
+  box-shadow: 0 2px 4px rgb(0, 0, 0, 0.13);
+}
+.score b {
+  font-size: 22px;
+}
+.controls {
+  display: flex;
+  gap: 6px;
+}
+.btn {
+  background: rgb(143, 122, 102);
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover {
+  background: rgb(160, 139, 118);
+}
+.game-area {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.board-wrap {
+  position: relative;
+}
+.board {
+  width: 340px;
+  height: 340px;
+  background: rgb(187, 173, 160);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+.board > div {
+  background: rgb(205, 193, 180);
+  border-radius: 6px;
+}
+.board,
+.board > div {
+  box-sizing: border-box;
+}
+.tiles-layer {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+}
+.tile {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: rgb(119, 110, 101);
+  transition: all 0.15s ease-in-out;
+}
+
+.end-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+.end-card {
+  background: rgb(255, 255, 255);
+  padding: 20px 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgb(0, 0, 0, 0.2);
+}
+
+.mobile-pad {
+  display: none;
+}
+.pad-row {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+.pad-btn {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 8px;
+  background: rgb(143, 122, 102);
+  color: rgb(255, 255, 255);
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .mobile-pad {
+    display: block;
+  }
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-card {
+  background: rgb(255, 255, 255);
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.leaderboard-table th,
+.leaderboard-table td {
+  border-bottom: 1px solid rgb(221, 221, 221);
+  padding: 6px;
+  text-align: left;
+}
+.hidden {
+  display: none;
+}

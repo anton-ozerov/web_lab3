@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>2048 и больше</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>2048 и больше</h1>
+            <div class="scoreboard">
+                <div class="panel score">
+                    <div>Счет</div>
+                    <b id="score">0</b>
+                </div>
+                <div class="panel score">
+                    <div>Лучший</div>
+                    <b id="best_score">0</b>
+                </div>
+                <div class="controls">
+                    <button class="btn" id="btn_undo">Отмена</button>
+                    <button class="btn" id="btn_restart">Начать заново</button>
+                    <button class="btn" id="btn_leaderboard">Лидеры</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <div class="board-wrap">
+                <div class="board" id="board"></div>
+                <div class="tiles-layer" id="tiles_layer"></div>
+
+                <div class="end-panel hidden" id="end_panel">
+                    <div class="end-card" id="end_card">
+                        <div id="end_message">Игра окончена</div>
+                        <div id="save_row" style="margin-top: 10px">
+                            <input type="text" id="player_name" placeholder="Введите имя" />
+                            <button id="save_score" class="btn">Сохранить результат</button>
+                        </div>
+                        <div style="margin-top: 12px">
+                            <button id="restart_from_end" class="btn">Начать заново</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="min-width: 220px">
+                <div class="panel" style="margin-bottom: 12px">
+                    <h3 style="margin: 0 0 8px 0">Управление</h3>
+                    <div>Десктоп: стрелки клавиатуры</div>
+                    <div>Мобильные: виртуальные кнопки ниже</div>
+                </div>
+
+                <div class="panel mobile-pad" id="mobile_pad">
+                    <div class="pad-row">
+                        <div style="flex: 1"></div>
+                        <button class="pad-btn" data-dir="up">↑</button>
+                        <div style="flex: 1"></div>
+                    </div>
+                    <div class="pad-row">
+                        <button class="pad-btn" data-dir="left">←</button><button class="pad-btn"
+                            data-dir="down">↓</button><button class="pad-btn" data-dir="right">→</button>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top: 12px">
+                    <h4 style="margin: 0 0 8px 0">Легенда</h4>
+                    <div>
+                        Нажмите "Начать заново" чтобы сбросить игру без перезагрузки
+                    </div>
+                    <div>Кнопка отмены доступна, если игра не завершена</div>
+                </div>
+            </div>
+        </main>
+
+        <div class="modal hidden" id="leader_modal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Топ-10 рекордов</h3>
+                    <div><button class="btn" id="close_leader">Закрыть</button></div>
+                </div>
+                <table class="leaderboard-table" id="leader_table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Имя</th>
+                            <th>Очки</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
